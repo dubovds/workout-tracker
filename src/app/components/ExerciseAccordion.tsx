@@ -105,7 +105,7 @@ export default function ExerciseAccordion({
 
         const nextCache: Record<string, ExerciseWeights> = {};
         for (const exercise of exercises) {
-          const normalizedName = normalizeExerciseName(exercise.name);
+          const normalizedName = normalizeExerciseName(exercise.name).toLowerCase();
           nextCache[exercise.id] = byName[normalizedName] ?? EMPTY_WEIGHTS;
         }
         setWeightCache(nextCache);
